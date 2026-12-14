@@ -1,0 +1,144 @@
+
+/* Allgemeine Gestaltung */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #252044 0%, #181a1b 55%);
+    overflow-x: hidden;
+}
+
+.navbar {
+    background-color: rgba(24, 26, 27, 0.9);
+}
+
+.brand-icon {
+    color: #a78bfa;
+    font-size: 1.5rem;
+    margin-right: 5px;
+}
+
+.hero {
+    max-width: 850px;
+    margin: 0 auto;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.hero h1 {
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+}
+
+.hero-description {
+    max-width: 560px;
+}
+
+.game-info {
+    max-width: 480px;
+    padding: 22px;
+    margin-top: 40px;
+    border: 1px solid #44404f;
+    border-radius: 16px;
+    background: rgba(35, 33, 48, 0.65);
+}
+
+.info-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #a78bfa;
+}
+
+.info-label {
+    color: #adb5bd;
+    font-size: 0.9rem;
+}
+
+.card {
+    border: 1px solid #45404f;
+    border-radius: 16px;
+    background-color: #24232b;
+}
+
+.form-select {
+    background-color: #181a1b;
+    min-height: 52px;
+}
+
+.btn-primary {
+    font-weight: 600;
+    min-height: 52px;
+}
+
+footer {
+    padding-bottom: 20px;
+}
+
+/* Smartphone-Optimierung */
+@media (max-width: 576px) {
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .navbar {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .navbar-text {
+        font-size: 0.8rem;
+    }
+
+    main.container {
+        padding-top: 35px !important;
+    }
+
+    .hero {
+        padding-top: 30px !important;
+        padding-bottom: 25px !important;
+    }
+
+    .hero h1 {
+        font-size: 2.25rem;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .game-info {
+        margin-top: 30px;
+        padding: 18px 10px;
+    }
+
+    .info-number {
+        font-size: 1.65rem;
+    }
+
+    .info-label {
+        font-size: 0.8rem;
+    }
+
+    .card-body {
+        padding: 25px !important;
+    }
+
+    .card h2 {
+        font-size: 1.5rem;
+    }
+
+    footer {
+        font-size: 0.75rem;
+    }
+}
+
