@@ -12,6 +12,7 @@ body {
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     background:
         radial-gradient(ellipse at 50% 0%, #252044 0%, #181a1b 55%);
     overflow-x: hidden;
@@ -19,6 +20,8 @@ body {
 
 .navbar {
     background-color: rgba(24, 26, 27, 0.9);
+    position: relative;
+    z-index: 100;
 }
 
 .brand-icon {
@@ -176,7 +179,163 @@ footer {
     padding: 16px 0;
 }
 
-/* Smartphone-Layout */
+/* --------------------------------------------------
+   Abstimmungsraster
+-------------------------------------------------- */
+
+.vote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.vote-option {
+    min-height: 44px;
+    padding: 9px 5px;
+    border: 1px solid #55505f;
+    border-radius: 9px;
+    background: #302e39;
+    color: #f8f9fa;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.vote-option:hover {
+    background: #403b50;
+    border-color: #a78bfa;
+}
+
+.vote-option.selected {
+    background: #514078;
+    border: 2px solid #a78bfa;
+    color: white;
+}
+
+.vote-option.mein-lied {
+    color: #c4b5fd;
+    border-color: #8065b5;
+}
+
+.vote-option:disabled {
+    opacity: 0.5;
+}
+
+/* --------------------------------------------------
+   Fortschrittskreis
+-------------------------------------------------- */
+
+.progress-ring {
+    --progress: 0deg;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(
+        #a78bfa var(--progress),
+        #45404f var(--progress)
+    );
+    transition: background 0.4s ease;
+}
+
+.progress-ring-inner {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: #24232b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-ring-inner strong {
+    font-size: 1.8rem;
+    color: #a78bfa;
+}
+
+.progress-ring-inner span {
+    font-size: 0.8rem;
+    color: #adb5bd;
+}
+
+.waiting-content {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+}
+
+/* --------------------------------------------------
+   Admin-Menü
+-------------------------------------------------- */
+
+.admin-menu-toggle {
+    min-width: 42px;
+    min-height: 38px;
+    padding: 4px 9px;
+    border-color: #706b7c;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.hamburger-icon {
+    display: block;
+    transform: scaleX(1.05);
+}
+
+.admin-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 60px 14px 14px;
+}
+
+.admin-menu-panel {
+    width: 100%;
+    max-width: 340px;
+    padding: 20px;
+    border: 1px solid #625a73;
+    border-radius: 16px;
+    background: #24232b;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    animation: adminMenuAppear 0.15s ease-out;
+}
+
+.admin-menu-panel button {
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.admin-menu-panel hr {
+    opacity: 0.5;
+    margin: 14px 0;
+}
+
+#adminMessage {
+    overflow-wrap: anywhere;
+}
+
+@keyframes adminMenuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --------------------------------------------------
+   Smartphone-Layout
+-------------------------------------------------- */
+
 @media (max-width: 576px) {
     html,
     body {
@@ -295,7 +454,6 @@ footer {
         display: none;
     }
 
-    /* Während des Spiels verschwindet die große Startseite. */
     body:has(#gameSection:not(.d-none)) .hero,
     body:has(#gameSection:not(.d-none)) #joinSection {
         display: none !important;
@@ -303,6 +461,349 @@ footer {
 
     body:has(#gameSection:not(.d-none)) .main-container {
         padding-top: 8px;
+    }
+
+    .vote-grid {
+        gap: 6px;
+    }
+
+    .vote-option {
+        min-height: 40px;
+        padding: 7px 3px;
+        font-size: 0.82rem;
+    }
+
+    .progress-ring {
+        width: 135px;
+        height: 135px;
+    }
+
+    .progress-ring-inner {
+        width: 111px;
+        height: 111px;
+    }
+
+    .admin-menu-overlay {
+        padding: 56px 10px 10px;
+    }
+
+    .admin-menu-panel {
+        max-width: 100%;
+        padding: 16px;
+    }
+}
+
+/* --------------------------------------------------
+   Kompakte Spielansicht für Jonas und alle Spieler
+-------------------------------------------------- */
+
+@media (max-width: 576px) {
+    body:has(#gameSection:not(.d-none)) {
+        min-height: 100dvh;
+    }
+
+    body:has(#gameSection:not(.d-none)) .main-container {
+        padding-bottom: 5px;
+    }
+
+    body:has(#gameSection:not(.d-none)) .game-column {
+        gap: 7px;
+    }
+
+    body:has(#gameSection:not(.d-none)) .game-status-card .card-body {
+        padding: 8px 12px !important;
+    }
+
+    body:has(#gameSection:not(.d-none)) .round-status-box {
+        margin-bottom: 0;
+    }
+
+    body:has(#gameSection:not(.d-none)) .game-panel .card-body {
+        padding: 12px !important;
+    }
+}
+
+
+/* =========================================
+   SONG QUIZ – Animationen
+   ========================================= */
+
+/* Grundlegende Übergänge */
+.card,
+.btn,
+.vote-option,
+.form-select {
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease,
+        background-color 220ms ease,
+        opacity 220ms ease;
+}
+
+/* Spielansichten weich einblenden */
+#joinSection:not(.d-none),
+#gameSection:not(.d-none),
+.game-panel:not(.d-none) {
+    animation: screenEnter 420ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.985);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Karten */
+.card {
+    border: 1px solid rgba(255, 255, 255, .07);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+}
+
+.card:hover {
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .25);
+}
+
+/* Buttons */
+.btn {
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        filter 180ms ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, .2);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+/* Abstimmungsbuttons nacheinander einblenden */
+#voteOptions .vote-option {
+    animation: voteButtonEnter 380ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+#voteOptions .vote-option:nth-child(1)  { animation-delay: 20ms; }
+#voteOptions .vote-option:nth-child(2)  { animation-delay: 40ms; }
+#voteOptions .vote-option:nth-child(3)  { animation-delay: 60ms; }
+#voteOptions .vote-option:nth-child(4)  { animation-delay: 80ms; }
+#voteOptions .vote-option:nth-child(5)  { animation-delay: 100ms; }
+#voteOptions .vote-option:nth-child(6)  { animation-delay: 120ms; }
+#voteOptions .vote-option:nth-child(7)  { animation-delay: 140ms; }
+#voteOptions .vote-option:nth-child(8)  { animation-delay: 160ms; }
+#voteOptions .vote-option:nth-child(9)  { animation-delay: 180ms; }
+#voteOptions .vote-option:nth-child(10) { animation-delay: 200ms; }
+#voteOptions .vote-option:nth-child(11) { animation-delay: 220ms; }
+#voteOptions .vote-option:nth-child(12) { animation-delay: 240ms; }
+#voteOptions .vote-option:nth-child(13) { animation-delay: 260ms; }
+#voteOptions .vote-option:nth-child(14) { animation-delay: 280ms; }
+#voteOptions .vote-option:nth-child(15) { animation-delay: 300ms; }
+#voteOptions .vote-option:nth-child(16) { animation-delay: 320ms; }
+
+@keyframes voteButtonEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Abstimmungsbuttons bei Auswahl */
+.vote-option:hover {
+    transform: translateY(-2px);
+    border-color: var(--bs-primary);
+}
+
+.vote-option.selected {
+    transform: scale(1.025);
+    box-shadow: 0 0 0 2px var(--bs-primary),
+                0 6px 20px rgba(55, 125, 255, .2);
+}
+
+/* Fortschrittskreis */
+.progress-ring {
+    transition: background 500ms ease;
+}
+
+.progress-ring-inner strong {
+    animation: countAppear 350ms ease both;
+}
+
+@keyframes countAppear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Ergebnisbalken */
+#voteChart .progress {
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+#voteChart .progress-bar {
+    transform-origin: left center;
+    animation: barGrow 850ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes barGrow {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Ergebniszeilen nacheinander anzeigen */
+#voteChart > div {
+    animation: resultRowEnter 400ms ease both;
+}
+
+#voteChart > div:nth-child(1)  { animation-delay: 40ms; }
+#voteChart > div:nth-child(2)  { animation-delay: 80ms; }
+#voteChart > div:nth-child(3)  { animation-delay: 120ms; }
+#voteChart > div:nth-child(4)  { animation-delay: 160ms; }
+#voteChart > div:nth-child(5)  { animation-delay: 200ms; }
+#voteChart > div:nth-child(6)  { animation-delay: 240ms; }
+#voteChart > div:nth-child(7)  { animation-delay: 280ms; }
+#voteChart > div:nth-child(8)  { animation-delay: 320ms; }
+#voteChart > div:nth-child(9)  { animation-delay: 360ms; }
+#voteChart > div:nth-child(10) { animation-delay: 400ms; }
+#voteChart > div:nth-child(11) { animation-delay: 440ms; }
+#voteChart > div:nth-child(12) { animation-delay: 480ms; }
+#voteChart > div:nth-child(13) { animation-delay: 520ms; }
+#voteChart > div:nth-child(14) { animation-delay: 560ms; }
+#voteChart > div:nth-child(15) { animation-delay: 600ms; }
+#voteChart > div:nth-child(16) { animation-delay: 640ms; }
+
+@keyframes resultRowEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Admin-Menü */
+.admin-menu-overlay:not(.d-none) {
+    animation: overlayFadeIn 220ms ease both;
+}
+
+.admin-menu-panel {
+    animation: menuEnter 300ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes menuEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-12px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Barrierefreiheit: reduzierte Bewegung respektieren */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+
+/* Animiertes Bierglas */
+.beer-progress {
+    width: 100%;
+    max-width: 260px;
+    margin: 24px auto;
+    padding: 18px;
+    text-align: center;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.beer-glass {
+    display: block;
+    width: 180px;
+    height: 230px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+#beerFill {
+    transition: y 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+#beerFoam {
+    transition: transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+#beerSurface {
+    transition: d 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.beer-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.beer-counter strong {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #f3bd4d;
+    font-variant-numeric: tabular-nums;
+}
+
+.beer-counter span {
+    font-size: .85rem;
+    color: var(--bs-secondary-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #beerFill,
+    #beerFoam,
+    #beerSurface {
+        transition: none;
     }
 }
 
