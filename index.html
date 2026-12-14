@@ -20,23 +20,24 @@
         </div>
     </nav>
 
-    <main class="container py-5">
-        <section class="hero text-center py-5">
-            <div class="mb-3">
+    <main class="container main-container">
+
+        <section class="hero text-center" id="heroSection">
+            <div class="mb-2">
                 <span class="badge rounded-pill bg-primary px-3 py-2">DAS MUSIKQUIZ</span>
             </div>
 
-            <h1 class="display-3 fw-bold mb-3">
+            <h1 class="display-3 fw-bold mb-2">
                 Wem gehört <span class="text-primary">dieser Song?</span>
             </h1>
 
-            <p class="lead text-secondary mx-auto mb-4 hero-description">
+            <p class="lead text-secondary mx-auto mb-3 hero-description">
                 15 Freunde, 45 Songs und die Frage:
                 Wer kennt seine Freunde am besten?
             </p>
 
             <div class="game-info mx-auto">
-                <div class="row g-3">
+                <div class="row g-2">
                     <div class="col-4">
                         <div class="info-number">15</div>
                         <div class="info-label">Spieler</div>
@@ -53,15 +54,15 @@
             </div>
         </section>
 
-        <section class="row justify-content-center mt-4" id="joinSection">
+        <section class="row justify-content-center" id="joinSection">
             <div class="col-12 col-md-7 col-lg-5">
                 <div class="card shadow-lg">
-                    <div class="card-body p-4 p-md-5">
+                    <div class="card-body">
                         <h2 class="h3 fw-bold mb-2">Spiel beitreten</h2>
-                        <p class="text-secondary mb-4">Wähle deinen Namen und mach mit.</p>
+                        <p class="text-secondary mb-3">Wähle deinen Namen und mach mit.</p>
 
                         <label for="playerName" class="form-label">Dein Name</label>
-                        <select id="playerName" class="form-select form-select-lg mb-4">
+                        <select id="playerName" class="form-select form-select-lg mb-3">
                             <option value="">Spielerliste wird geladen ...</option>
                         </select>
 
@@ -69,26 +70,28 @@
                             Zum Spiel
                         </button>
 
-                        <p id="message" class="small mt-3 mb-0"></p>
+                        <p id="message" class="small mt-2 mb-0"></p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="row justify-content-center mt-4 d-none" id="gameSection">
-            <div class="col-12 col-md-7 col-lg-5">
+        <section class="row justify-content-center d-none" id="gameSection">
+            <div class="col-12 col-md-8 col-lg-6 game-column">
 
-                <div class="card shadow-lg mb-4">
-                    <div class="card-body p-4 p-md-5 text-center">
-                        <p class="text-secondary mb-1">Angemeldet als</p>
-                        <h2 class="h3 fw-bold mb-4" id="currentPlayerName"></h2>
+                <div class="card shadow-lg game-status-card">
+                    <div class="card-body text-center">
+                        <div class="player-status">
+                            <span class="text-secondary small">Angemeldet als</span>
+                            <strong id="currentPlayerName"></strong>
+                        </div>
 
-                        <div class="border border-secondary rounded-3 p-4 mb-4">
-                            <p class="text-secondary mb-2">Aktueller Spielstand</p>
-                            <div class="display-4 fw-bold text-primary" id="roundDisplay">
+                        <div class="round-status-box">
+                            <span class="text-secondary small">Aktueller Spielstand</span>
+                            <div class="display-5 fw-bold text-primary" id="roundDisplay">
                                 – / 45
                             </div>
-                            <p class="mb-0 mt-2" id="roundStatus">
+                            <p class="mb-0 small" id="roundStatus">
                                 Spielstand wird geladen ...
                             </p>
                         </div>
@@ -97,19 +100,19 @@
                             Erste Runde starten
                         </button>
 
-                        <p id="gameMessage" class="small mt-3 mb-0"></p>
+                        <p id="gameMessage" class="small mt-2 mb-0"></p>
                     </div>
                 </div>
 
-                <div class="card shadow-lg d-none mb-4" id="votingSection">
-                    <div class="card-body p-4 p-md-5">
-                        <h2 class="h3 fw-bold mb-2">Deine Stimme</h2>
-                        <p class="text-secondary mb-4">
+                <div class="card shadow-lg d-none game-panel" id="votingSection">
+                    <div class="card-body">
+                        <h2 class="h4 fw-bold mb-1">Deine Stimme</h2>
+                        <p class="text-secondary small mb-3">
                             Wem gehört der Song? Wähle eine Person oder „Mein Lied“.
                         </p>
 
                         <label for="voteChoice" class="form-label">Deine Vermutung</label>
-                        <select id="voteChoice" class="form-select form-select-lg mb-4">
+                        <select id="voteChoice" class="form-select form-select-lg mb-3">
                             <option value="">Bitte auswählen ...</option>
                         </select>
 
@@ -117,14 +120,14 @@
                             Stimme abgeben
                         </button>
 
-                        <p id="voteMessage" class="small mt-3 mb-0"></p>
+                        <p id="voteMessage" class="small mt-2 mb-0"></p>
                     </div>
                 </div>
 
-                <div class="card shadow-lg d-none mb-4" id="waitingSection">
-                    <div class="card-body p-4 p-md-5 text-center">
-                        <div class="display-4 text-primary mb-3">♫</div>
-                        <h2 class="h3 fw-bold mb-2">Stimme abgegeben</h2>
+                <div class="card shadow-lg d-none game-panel" id="waitingSection">
+                    <div class="card-body text-center">
+                        <div class="display-4 text-primary mb-2">♫</div>
+                        <h2 class="h4 fw-bold mb-2">Stimme abgegeben</h2>
                         <p class="text-secondary mb-0">
                             Deine Stimme ist gespeichert. Sobald alle 15 Spieler abgestimmt haben,
                             erscheinen die Ergebnisse automatisch.
@@ -132,35 +135,51 @@
                     </div>
                 </div>
 
-                <div class="card shadow-lg d-none mb-4" id="resultsSection">
-                    <div class="card-body p-4 p-md-5">
-                        <div class="text-center mb-4">
+                <div class="card shadow-lg d-none game-panel" id="resultsSection">
+                    <div class="card-body">
+                        <div class="text-center mb-3">
                             <span class="badge rounded-pill bg-success px-3 py-2">
                                 RUNDE ABGESCHLOSSEN
                             </span>
-                            <h2 class="h3 fw-bold mt-3 mb-2">Das Ergebnis</h2>
-                            <p class="text-secondary mb-0" id="resultSubtitle"></p>
+                            <h2 class="h4 fw-bold mt-2 mb-1">Das Ergebnis</h2>
+                            <p class="text-secondary small mb-0" id="resultSubtitle"></p>
                         </div>
 
-                        <div class="rounded-3 border border-primary p-3 mb-4 text-center">
+                        <div class="rounded-3 border border-primary p-2 mb-3 text-center">
                             <p class="text-secondary small mb-1">Das gesuchte Lied gehört</p>
-                            <div class="h2 fw-bold text-primary mb-0" id="correctPlayerName"></div>
+                            <div class="h4 fw-bold text-primary mb-0" id="correctPlayerName"></div>
                         </div>
 
-                        <h3 class="h5 fw-bold mb-3">So wurde abgestimmt</h3>
-                        <div id="voteChart" class="mb-4"></div>
+                        <h3 class="h6 fw-bold mb-2">So wurde abgestimmt</h3>
+                        <div id="voteChart" class="mb-3"></div>
 
-                        <div class="border-top border-secondary pt-4">
-                            <h3 class="h5 fw-bold mb-3">Richtig geraten</h3>
+                        <div class="border-top border-secondary pt-2">
+                            <h3 class="h6 fw-bold mb-2">Richtig geraten</h3>
                             <div id="correctGuessers"></div>
                         </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-lg d-none game-panel" id="leaderboardSection">
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <span class="badge rounded-pill bg-success px-3 py-2">
+                                SPIEL BEENDET
+                            </span>
+                            <h2 class="h4 fw-bold mt-2 mb-1">Die Rangliste</h2>
+                            <p class="text-secondary small mb-0">
+                                Das Endergebnis nach 45 Runden
+                            </p>
+                        </div>
+
+                        <div id="leaderboardContent"></div>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <footer class="text-center text-secondary mt-5 small">
+        <footer class="text-center text-secondary small" id="footerSection">
             Ein Spiel unter Freunden · Mein Lied
         </footer>
     </main>

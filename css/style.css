@@ -1,7 +1,13 @@
 
-/* Allgemeine Gestaltung */
 * {
     box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
 }
 
 body {
@@ -21,11 +27,15 @@ body {
     margin-right: 5px;
 }
 
+.main-container {
+    padding-top: 30px;
+    padding-bottom: 20px;
+}
+
 .hero {
     max-width: 850px;
-    margin: 0 auto;
-    padding-left: 12px;
-    padding-right: 12px;
+    margin: 0 auto 25px;
+    padding: 20px 12px;
 }
 
 .hero h1 {
@@ -39,8 +49,8 @@ body {
 
 .game-info {
     max-width: 480px;
-    padding: 22px;
-    margin-top: 40px;
+    padding: 16px;
+    margin-top: 20px;
     border: 1px solid #44404f;
     border-radius: 16px;
     background: rgba(35, 33, 48, 0.65);
@@ -65,80 +75,234 @@ body {
 
 .form-select {
     background-color: #181a1b;
-    min-height: 52px;
+    min-height: 48px;
 }
 
 .btn-primary {
     font-weight: 600;
-    min-height: 52px;
+    min-height: 48px;
+}
+
+#joinSection {
+    margin-top: 10px;
+}
+
+#joinSection .card-body {
+    padding: 28px;
+}
+
+#gameSection {
+    margin-top: 10px;
+}
+
+.game-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.game-status-card,
+.game-panel {
+    margin: 0 !important;
+}
+
+.game-status-card .card-body {
+    padding: 14px 18px;
+}
+
+.player-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.round-status-box {
+    border: 1px solid #45404f;
+    border-radius: 12px;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.round-status-box .display-5 {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.game-panel .card-body {
+    padding: 18px;
+}
+
+#voteChart {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+}
+
+#voteChart > div {
+    margin-bottom: 0 !important;
+    min-width: 0;
+}
+
+#voteChart .d-flex {
+    gap: 4px;
+    font-size: 0.75rem;
+}
+
+#voteChart .progress {
+    height: 6px !important;
+}
+
+#voteChart .progress-bar {
+    min-width: 0;
+}
+
+#correctGuessers .badge {
+    font-size: 0.75rem;
+}
+
+#leaderboardContent > div {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    min-height: 30px;
+}
+
+#leaderboardContent .badge {
+    font-size: 0.8rem !important;
 }
 
 footer {
-    padding-bottom: 20px;
+    padding: 16px 0;
 }
 
-/* Smartphone-Optimierung */
+/* Smartphone-Layout */
 @media (max-width: 576px) {
-    .container {
-        padding-left: 18px;
-        padding-right: 18px;
+    html,
+    body {
+        height: 100%;
     }
 
     .navbar {
-        padding-top: 12px;
-        padding-bottom: 12px;
+        min-height: 48px;
+        padding: 5px 0;
     }
 
     .navbar-brand {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 
     .navbar-text {
-        font-size: 0.8rem;
+        font-size: 0.75rem;
     }
 
-    main.container {
-        padding-top: 35px !important;
+    .main-container {
+        padding: 10px 14px 8px;
     }
 
     .hero {
-        padding-top: 30px !important;
-        padding-bottom: 25px !important;
+        padding: 12px 5px;
+        margin-bottom: 10px;
     }
 
     .hero h1 {
-        font-size: 2.25rem;
+        font-size: 2rem;
         letter-spacing: -1px;
     }
 
     .hero-description {
-        font-size: 1rem;
-        line-height: 1.5;
+        font-size: 0.85rem;
+        line-height: 1.35;
+        margin-bottom: 10px !important;
+    }
+
+    .hero .badge {
+        font-size: 0.65rem;
     }
 
     .game-info {
-        margin-top: 30px;
-        padding: 18px 10px;
+        margin-top: 10px;
+        padding: 10px;
     }
 
     .info-number {
-        font-size: 1.65rem;
+        font-size: 1.4rem;
     }
 
     .info-label {
+        font-size: 0.7rem;
+    }
+
+    #joinSection .card-body {
+        padding: 20px !important;
+    }
+
+    #joinSection h2 {
+        font-size: 1.3rem;
+    }
+
+    #gameSection {
+        margin-top: 0;
+    }
+
+    .game-column {
+        gap: 8px;
+    }
+
+    .game-status-card .card-body {
+        padding: 10px 14px !important;
+    }
+
+    .player-status {
+        margin-bottom: 5px;
+    }
+
+    .round-status-box {
+        padding: 6px;
+        margin-bottom: 8px;
+    }
+
+    .round-status-box .display-5 {
+        font-size: 1.7rem;
+    }
+
+    .game-panel .card-body {
+        padding: 14px !important;
+    }
+
+    .game-panel h2 {
+        font-size: 1.2rem;
+    }
+
+    .game-panel p {
         font-size: 0.8rem;
     }
 
-    .card-body {
-        padding: 25px !important;
+    #voteChart {
+        gap: 4px 8px;
     }
 
-    .card h2 {
-        font-size: 1.5rem;
+    #voteChart .d-flex {
+        font-size: 0.68rem;
+    }
+
+    #leaderboardContent > div {
+        font-size: 0.85rem;
+        min-height: 27px;
     }
 
     footer {
-        font-size: 0.75rem;
+        display: none;
+    }
+
+    /* Während des Spiels verschwindet die große Startseite. */
+    body:has(#gameSection:not(.d-none)) .hero,
+    body:has(#gameSection:not(.d-none)) #joinSection {
+        display: none !important;
+    }
+
+    body:has(#gameSection:not(.d-none)) .main-container {
+        padding-top: 8px;
     }
 }
 
