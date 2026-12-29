@@ -151,9 +151,11 @@ function showAdminMessage(text, type = "info") {
 }
 
 function showAdminConfirmation(action) {
-    executeAdminAction(action);
-}
+    if (!isAdmin() || adminActionRunning) return;
 
+    pendingAdminAction = action;
+    adminExecuteButton.click();
+}
 function cancelAdminConfirmation() {
     pendingAdminAction = null;
 
