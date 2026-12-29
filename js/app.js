@@ -74,6 +74,7 @@ let adminActionRunning = false;
 let pendingAdminAction = null;
 let testModeUpdating = false;
 let lastGameStatus = null;
+let resultsLoadedRound = null;
 
 
 // --------------------------------------------------
@@ -608,15 +609,20 @@ async function loadRoundResults(round) {
     if (!data) return false;
 
     if (data.status === "waiting") {
-        updateProgress(data.votes_received);
-        await showVotingState(round);
-        return false;
-    }
+    resultsLoadedRound = null;
+    updateProgress(data.votes_received);
+    await showVotingState(round);
+    return false;
+}
 
     if (data.status === "complete") {
+    if (resultsLoadedRound !== round) {
         renderResults(data, round);
-        return true;
+        resultsLoadedRound = round;
     }
+
+    return true;
+}
 
     return false;
 }
